@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: depenses
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: depenses
+  template:
+    metadata:
+      labels:
+        app: depenses
+    spec:
+      containers:
+        - name: depenses
+          image: khadidiatabs/depenses-app:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 3001
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "200m"
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 3001
+            initialDelaySeconds: 3
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: depenses
+spec:
+  selector:
+    app: depenses
+  ports:
+    - port: 80
+      targetPort: 3001

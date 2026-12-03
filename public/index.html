@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SpendFlow - Gestion des dépenses</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: #f4f6fb;
+            color: #1e293b;
+        }
+
+        /* HEADER */
+
+        header {
+            background: #14213d;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .logo span {
+            color: #60a5fa;
+        }
+
+        .header-right {
+            font-size: 13px;
+            color: #cbd5e1;
+        }
+
+        /* CONTENU */
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .welcome {
+            margin-bottom: 28px;
+        }
+
+        .welcome h1 {
+            font-size: 28px;
+            color: #172554;
+            margin-bottom: 7px;
+        }
+
+        .welcome p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        /* CARTES STATISTIQUES */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            border: 1px solid #e8edf5;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .stat-value {
+            color: #172554;
+            font-size: 23px;
+            font-weight: 750;
+        }
+
+        .stat-description {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 9px;
+        }
+
+        .stat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 9px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 19px;
+            margin-bottom: 15px;
+            background: #eff6ff;
+        }
+
+        /* GRILLE PRINCIPALE */
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 13px;
+            padding: 24px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .035);
+        }
+
+        .panel h2 {
+            font-size: 18px;
+            color: #172554;
+            margin-bottom: 7px;
+        }
+
+        .panel-subtitle {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-bottom: 23px;
+        }
+
+        /* FORMULAIRE */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        label {
+            display: block;
+            color: #475569;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px 13px;
+            border: 1px solid #dce3ed;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #334155;
+            outline: none;
+            background: #fff;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .09);
+        }
+
+        .add-button {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 13px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .add-button:hover {
+            background: #1d4ed8;
+        }
+
+        .message {
+            font-size: 13px;
+            margin-top: 12px;
+            color: #16a34a;
+            min-height: 18px;
+        }
+
+        /* CATEGORIES */
+
+        .category-section {
+            margin-top: 25px;
+        }
+
+        .category-item {
+            margin-bottom: 20px;
+        }
+
+        .category-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            margin-bottom: 9px;
+        }
+
+        .category-name {
+            color: #475569;
+            font-weight: 600;
+        }
+
+        .category-amount {
+            color: #172554;
+            font-weight: 700;
+        }
+
+        .progress {
+            height: 8px;
+            background: #edf1f7;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 20px;
+            transition: width .3s;
+        }
+
+        /* TRANSACTIONS */
+
+        .transaction-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .transaction-count {
+            background: #eff6ff;
+            color: #2563eb;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 10px;
+            border-radius: 20px;
+        }
+
+        .transaction {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid #edf0f5;
+        }
+
+        .transaction:last-child {
+            border-bottom: none;
+        }
+
+        .transaction-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .transaction-icon {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 10px;
+            font-size: 19px;
+        }
+
+        .transaction-name {
+            font-weight: 650;
+            font-size: 14px;
+            color: #334155;
+            overflow-wrap: anywhere;
+        }
+
+        .transaction-category {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .transaction-right {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .transaction-amount {
+            font-size: 14px;
+            font-weight: 750;
+            color: #172554;
+            margin-bottom: 5px;
+        }
+
+        .delete-button {
+            border: none;
+            background: #fff1f2;
+            color: #e11d48;
+            border-radius: 6px;
+            padding: 5px 9px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .delete-button:hover {
+            background: #e11d48;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 10px;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            text-align: center;
+            padding: 28px 15px;
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 900px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 500px) {
+            header {
+                padding: 18px;
+            }
+
+            .header-right {
+                display: none;
+            }
+
+            .container {
+                padding: 25px 15px;
+            }
+
+            .welcome h1 {
+                font-size: 23px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-value {
+                font-size: 18px;
+            }
+
+            .panel {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Spend<span>Flow.</span></div>
+        <div class="header-right">ESPACE PERSONNEL · GESTION FINANCIÈRE</div>
+    </header>
+
+    <main class="container">
+
+        <section class="welcome">
+            <h1>Tableau de bord</h1>
+            <p>Bienvenue sur votre espace de suivi et de gestion des dépenses.</p>
+        </section>
+
+        <!-- STATISTIQUES -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-label">Total des dépenses</div>
+                <div class="stat-value" id="total">0 FCFA</div>
+                <div class="stat-description">Montant total enregistré</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-label">Nombre de dépenses</div>
+                <div class="stat-value" id="nombre">0</div>
+                <div class="stat-description">Transactions enregistrées</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-label">Dépense moyenne</div>
+                <div class="stat-value" id="moyenne">0 FCFA</div>
+                <div class="stat-description">Moyenne par transaction</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🔝</div>
+                <div class="stat-label">Dépense la plus élevée</div>
+                <div class="stat-value" id="maximum">0 FCFA</div>
+                <div class="stat-description">Transaction maximale</div>
+            </div>
+
+        </section>
+
+        <section class="main-grid">
+
+            <!-- COLONNE GAUCHE -->
+
+            <div>
+
+                <div class="panel">
+
+                    <h2>Nouvelle dépense</h2>
+                    <p class="panel-subtitle">Enregistrez une nouvelle opération.</p>
+
+                    <form id="formulaire">
+
+                        <div class="form-group">
+                            <label for="libelle">Libellé de la dépense</label>
+                            <input id="libelle" type="text" placeholder="Ex : Repas du midi" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="montant">Montant (FCFA)</label>
+                            <input id="montant" type="number" min="1" step="1" placeholder="Ex : 5000" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="categorie">Catégorie</label>
+                            <select id="categorie">
+                                <option>Transport</option>
+                                <option>Nourriture</option>
+                                <option>Études</option>
+                                <option>Autre</option>
+                            </select>
+                        </div>
+
+                        <button class="add-button" type="submit">
+                            + Ajouter la dépense
+                        </button>
+
+                        <div class="message" id="message"></div>
+
+                    </form>
+
+                </div>
+
+                <!-- REPARTITION -->
+
+                <div class="panel category-section">
+
+                    <h2>Répartition par catégorie</h2>
+                    <p class="panel-subtitle">
+                        Analyse des montants dépensés.
+                    </p>
+
+                    <div id="categories"></div>
+
+                </div>
+
+            </div>
+
+            <!-- COLONNE DROITE -->
+
+            <div class="panel">
+
+                <div class="transaction-header">
+                    <div>
+                        <h2>Historique des dépenses</h2>
+                        <p class="panel-subtitle" style="margin:5px 0 0">
+                            Consultez vos dernières transactions.
+                        </p>
+                    </div>
+
+                    <span class="transaction-count" id="compteur">0 dépense</span>
+                </div>
+
+                <div id="liste"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        SpendFlow © 2026 · Application personnelle de gestion des dépenses
+    </footer>
+
+    <script>
+
+        const fcfa = n =>
+            n.toLocaleString("fr-FR") + " FCFA";
+
+        const couleurs = {
+            "Transport": "#3b82f6",
+            "Nourriture": "#16a34a",
+            "Études": "#8b5cf6",
+            "Autre": "#f59e0b"
+        };
+
+        const icones = {
+            "Transport": "🚗",
+            "Nourriture": "🍽️",
+            "Études": "📚",
+            "Autre": "📌"
+        };
+
+        async function charger() {
+
+            const res = await fetch("/api/depenses");
+
+            if (!res.ok) {
+                throw new Error("Impossible de charger les dépenses.");
+            }
+
+            const data = await res.json();
+
+            const depenses = data.depenses;
+            const total = data.total;
+            const nombre = depenses.length;
+
+            // STATISTIQUES
+
+            document.getElementById("total").textContent = fcfa(total);
+
+            document.getElementById("nombre").textContent = nombre;
+
+            document.getElementById("compteur").textContent =
+                nombre + (nombre > 1 ? " dépenses" : " dépense");
+
+            const moyenne = nombre > 0 ? total / nombre : 0;
+
+            document.getElementById("moyenne").textContent =
+                fcfa(Math.round(moyenne));
+
+            const maximum = nombre > 0
+                ? Math.max(...depenses.map(d => d.montant))
+                : 0;
+
+            document.getElementById("maximum").textContent =
+                fcfa(maximum);
+
+            // REPARTITION PAR CATEGORIE
+
+            const cats = document.getElementById("categories");
+
+            cats.innerHTML = "";
+
+            const noms = ["Transport", "Nourriture", "Études", "Autre"];
+
+            for (const nom of noms) {
+
+                const somme = data.parCategorie[nom] || 0;
+
+                const pourcentage = total > 0
+                    ? (somme / total) * 100
+                    : 0;
+
+                const item = document.createElement("div");
+
+                item.className = "category-item";
+
+                item.innerHTML = `
+                    <div class="category-info">
+                        <span class="category-name">
+                            ${icones[nom]} ${nom}
+                        </span>
+                        <span class="category-amount">
+                            ${fcfa(somme)}
+                        </span>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-bar"
+                            style="width:${pourcentage}%; background:${couleurs[nom]}">
+                        </div>
+                    </div>
+
+                    <div style="text-align:right; color:#94a3b8;
+                        font-size:11px; margin-top:5px">
+                        ${pourcentage.toFixed(1)} %
+                    </div>
+                `;
+
+                cats.appendChild(item);
+            }
+
+            // HISTORIQUE
+
+            const liste = document.getElementById("liste");
+
+            liste.innerHTML = "";
+
+            if (nombre === 0) {
+
+                liste.innerHTML = `
+                    <div class="empty">
+                        <div style="font-size:35px;margin-bottom:12px">
+                            📭
+                        </div>
+                        Aucune dépense enregistrée pour le moment.
+                        <br>
+                        Ajoutez votre première dépense !
+                    </div>
+                `;
+
+                return;
+            }
+
+            for (const d of depenses) {
+
+                const transaction = document.createElement("div");
+
+                transaction.className = "transaction";
+
+                const gauche = document.createElement("div");
+                gauche.className = "transaction-left";
+
+                const icone = document.createElement("div");
+                icone.className = "transaction-icon";
+                icone.textContent = icones[d.categorie] || "📌";
+
+                const infos = document.createElement("div");
+
+                const nom = document.createElement("div");
+                nom.className = "transaction-name";
+                nom.textContent = d.libelle;
+
+                const categorie = document.createElement("div");
+                categorie.className = "transaction-category";
+                categorie.textContent = d.categorie;
+
+                infos.appendChild(nom);
+                infos.appendChild(categorie);
+
+                gauche.appendChild(icone);
+                gauche.appendChild(infos);
+
+                const droite = document.createElement("div");
+                droite.className = "transaction-right";
+
+                const montant = document.createElement("div");
+                montant.className = "transaction-amount";
+                montant.textContent = fcfa(d.montant);
+
+                const bouton = document.createElement("button");
+                bouton.className = "delete-button";
+                bouton.textContent = "Supprimer";
+
+                bouton.onclick = async () => {
+
+                    if (!confirm("Voulez-vous vraiment supprimer cette dépense ?")) {
+                        return;
+                    }
+
+                    try {
+                        const response = await fetch(
+                            "/api/depenses/" + d.id,
+                            { method: "DELETE" }
+                        );
+
+                        if (!response.ok) {
+                            throw new Error("Suppression impossible.");
+                        }
+
+                        await charger();
+
+                    } catch (error) {
+                        alert(error.message);
+                    }
+                };
+
+                droite.appendChild(montant);
+                droite.appendChild(bouton);
+
+                transaction.appendChild(gauche);
+                transaction.appendChild(droite);
+
+                liste.appendChild(transaction);
+            }
+        }
+
+        // AJOUT D'UNE DEPENSE
+
+        document.getElementById("formulaire").onsubmit =
+            async (event) => {
+
+                event.preventDefault();
+
+                const libelle = document.getElementById("libelle");
+                const montant = document.getElementById("montant");
+                const categorie = document.getElementById("categorie");
+                const message = document.getElementById("message");
+
+                message.style.color = "#16a34a";
+                message.textContent = "";
+
+                try {
+
+                    const res = await fetch("/api/depenses", {
+
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify({
+
+                            libelle: libelle.value.trim(),
+                            montant: montant.value,
+                            categorie: categorie.value
+
+                        })
+
+                    });
+
+                    const resultat = await res.json();
+
+                    if (!res.ok) {
+                        throw new Error(resultat.erreur || "Erreur lors de l'ajout.");
+                    }
+
+                    libelle.value = "";
+                    montant.value = "";
+
+                    message.textContent = "✓ Dépense ajoutée avec succès !";
+
+                    await charger();
+
+                } catch (error) {
+
+                    message.style.color = "#e11d48";
+                    message.textContent = error.message;
+
+                }
+            };
+
+        // CHARGEMENT INITIAL
+
+        charger().catch(error => {
+            document.getElementById("liste").textContent = error.message;
+        });
+
+    </script>
+
+</body>
+
+</html>
