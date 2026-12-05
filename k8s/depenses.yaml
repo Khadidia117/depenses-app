@@ -4,6 +4,8 @@ metadata:
   name: depenses
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: depenses
@@ -12,6 +14,7 @@ spec:
       labels:
         app: depenses
     spec:
+      terminationGracePeriodSeconds: 5
       containers:
         - name: depenses
           image: khadidiatabs/depenses-app:latest
@@ -20,8 +23,8 @@ spec:
             - containerPort: 3001
           resources:
             requests:
-              memory: "64Mi"
-              cpu: "50m"
+              memory: "32Mi"
+              cpu: "10m"
             limits:
               memory: "128Mi"
               cpu: "200m"
